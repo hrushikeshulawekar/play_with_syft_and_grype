@@ -1,0 +1,21 @@
+#How to download in linux 
+
+## Syft
+curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sudo sh -s -- -b /usr/local/bin
+
+syft version
+
+#Grype
+curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sudo sh -s -- -b /usr/local/bin
+
+grype version
+
+#use of syft - 
+#scan packages code 
+syft .
+
+#make json file to check vulnerabilities
+syft . -o spdx-json > sbom.json
+
+#use of grype
+grype sbom:sbom.json
