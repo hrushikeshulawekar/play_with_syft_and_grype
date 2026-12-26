@@ -19,3 +19,9 @@ syft . -o spdx-json > sbom.json
 
 #use of grype
 grype sbom:sbom.json
+
+#update db
+grype db update -v
+
+#status check
+grype db status
